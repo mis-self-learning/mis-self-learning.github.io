@@ -74,7 +74,7 @@ footer a{color:inherit}
 <script>
 [['pythonfirststeps','v-py'],['datacraftsql','v-dc']].forEach(([c,id])=>{
   fetch('https://'+c+'.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null)
-  .then(d=>{if(d&&d.count)document.getElementById(id).textContent=d.count+' visits so far'}).catch(()=>{})});
+  .then(d=>{if(d&&d.count){const e=document.getElementById(id);e.textContent=' visits so far';const b=document.createElement('b');b.textContent=d.count;e.prepend(b)}}).catch(()=>{})});
 </script>
 </body>
 </html>
