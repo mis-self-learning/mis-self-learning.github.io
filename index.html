@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIS Self-Learning</title>
+<meta name="description" content="Free self-study platforms for MIS students at King Saud University: Python First Steps (MIS 211) and DataCraft (MIS 214).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#1c2833,#e8eef3);--mut:light-dark(#5b6b7a,#9fb0c0);--bg:light-dark(#f6f8fa,#12181e);--card:light-dark(#fff,#1a222b);--line:light-dark(#e3e8ee,#2a3541)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:980px;margin:auto;padding:56px max(5vw,18px) 40px}
+header{margin-bottom:36px}
+h1{color:#b07d10}
+@media (prefers-color-scheme:dark){h1{color:#f5b841}}
+.tagline{margin:0 0 12px;font-weight:700;font-size:clamp(24px,3.8vw,32px);line-height:1.2;color:var(--ink)}
+h1{font-size:clamp(34px,6vw,50px);margin:0 0 8px;line-height:1.1;letter-spacing:-.01em}
+.role{color:var(--mut);font-size:18px;margin:0}
+.intro{font-size:18px;max-width:680px;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.top{padding:26px 26px 22px;min-height:150px;flex:1;color:#fff;background:var(--c)}
+.tag{display:inline-block;background:var(--y);color:var(--c);font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;margin-bottom:12px}
+.top h2{margin:0;font-size:26px}
+.top p{margin:6px 0 0;opacity:.9}
+.body{padding:18px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:0 0 auto}
+.body ul{margin:0;padding-left:20px;color:var(--mut)}
+.body li{margin:3px 0}
+.visits{font-size:14px;color:var(--mut);margin:0}.visits:empty{display:none}
+.go{margin-top:auto;align-self:stretch;text-align:center;background:var(--c);color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:12px}
+.go:hover{filter:brightness(1.15)}
+.go:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.card{--c:#123c44;--y:#f5b841}
+@media (prefers-color-scheme:dark){.go{color:var(--c);background:var(--y)}}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;text-align:center}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>MIS Self-Learning</h1>
+<p class="tagline">Learn at Your Own Pace. Practice. Build. Master.</p>
+<p class="role">An initiative for MIS students at the College of Business Administration, King Saud University</p>
+<p class="intro">Free interactive learning platforms designed to help students develop programming and database skills through bite-sized video lessons, guided projects, hands-on exercises, and interactive quizzes.</p>
+<p class="intro">Everything is accessible directly in your browser — no installation required.</p>
+</header>
+
+<main class="grid">
+<article class="card py">
+<div class="top"><span class="tag">MIS 211</span><h2>Python First Steps</h2><p>Your journey into programming, one step at a time.</p></div>
+<div class="body">
+<p class="visits" id="v-py"></p>
+<a class="go" href="https://python-first-steps.github.io/">Open Python First Steps →</a>
+</div>
+</article>
+
+<article class="card dc">
+<div class="top"><span class="tag">MIS 214</span><h2>DataCraft</h2><p>Learn to design, build, and query databases, one step at a time.</p></div>
+<div class="body">
+<p class="visits" id="v-dc"></p>
+<a class="go" href="https://datacraft-sql.github.io/">Open DataCraft →</a>
+</div>
+</article>
+</main>
+
+<footer>Prepared by <b>Najla Bahmaid</b><br>Lecturer | Department of Management Information Systems<br><a href="mailto:nbahmaid@ksu.edu.sa">nbahmaid@ksu.edu.sa</a></footer>
+</div>
+<script>
+[['pythonfirststeps','v-py'],['datacraftsql','v-dc']].forEach(([c,id])=>{
+  fetch('https://'+c+'.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null)
+  .then(d=>{if(d&&d.count)document.getElementById(id).textContent=d.count+' visits so far'}).catch(()=>{})});
+</script>
+</body>
+</html>
